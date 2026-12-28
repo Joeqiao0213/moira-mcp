@@ -75,7 +75,7 @@ function aspectLines(transits, natalTargets) {
     }
     return hits.length > 0 ? hits : ['No major aspects (conjunction, sextile, square, trine, opposition) within 3° orb.'];
 }
-const server = new McpServer({ name: 'moira-mcp', version: '0.1.2' }, { capabilities: { tools: {} } });
+const server = new McpServer({ name: 'moira-mcp', version: '0.1.3' }, { capabilities: { tools: {} } });
 // 1. calculate_natal_chart
 server.registerTool('calculate_natal_chart', {
     title: 'Calculate Natal Chart',

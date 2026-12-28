@@ -5,7 +5,7 @@ A free, local, offline [Model Context Protocol](https://modelcontextprotocol.io)
 - **100% local** — no network requests at runtime, no API key, no telemetry, no data collection.
 - **Deterministic** — same input, same output; no randomness or server calls.
 - **MIT licensed** — powered by the MIT-licensed `astronomy-engine` library.
-- **Version:** 0.1.2
+- **Version:** 0.1.3
 - **One-command install:** `npx -y moira-mcp` (Node.js >= 20).
 - **Source:** https://github.com/Joeqiao0213/moira-mcp
 - **npm:** https://www.npmjs.com/package/moira-mcp
@@ -130,7 +130,7 @@ npm pack          # build a publishable tarball
 
 - Source: `src/` (TypeScript, ESM, `node --test`).
 - Tests: `tests/astrology.test.mjs` (unit) and `tests/mcp-e2e.mjs` (spawns the built server over stdio with the official MCP SDK `Client`).
-- `server.json` contains MCP Registry metadata for `io.github.joeqiao0213/moira-mcp` (stdio, npm package `moira-mcp`).
+- `server.json` contains MCP Registry metadata for `io.github.Joeqiao0213/moira-mcp` (stdio, npm package `moira-mcp`).
 
 ## Privacy
 
