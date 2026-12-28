@@ -12,10 +12,17 @@ A free, local, offline [Model Context Protocol](https://modelcontextprotocol.io)
 - **Source:** https://github.com/Joeqiao0213/moira-mcp
 - **npm:** https://www.npmjs.com/package/moira-mcp
 - **Website:** https://mymoira.com/
-- **MCP guide:** https://mymoira.com/mcp
-- **Official MCP Registry:** `io.github.Joeqiao0213/moira-mcp` — https://registry.modelcontextprotocol.io/v0/servers?search=io.github.Joeqiao0213%2Fmoira-mcp
+- **Setup guide:** https://mymoira.com/mcp ([中文](https://mymoira.com/zh/mcp)) — client configs, tool reference, limits and FAQ
+- **Release note:** https://mymoira.com/learn/moira-mcp
+- **Official MCP Registry:** [`io.github.Joeqiao0213/moira-mcp`](https://registry.modelcontextprotocol.io/?q=io.github.Joeqiao0213%2Fmoira-mcp)
 - **LobeHub:** https://lobehub.com/mcp/joeqiao0213-moira-mcp
 - **Agent Skill:** [`skills/moira-mcp/SKILL.md`](skills/moira-mcp/SKILL.md)
+
+## Documentation
+
+- [Moira MCP setup guide](https://mymoira.com/mcp) — install, copy-ready configs for Claude Desktop, Claude Code, Cursor, Cline and Codex, the six tools, limits and FAQ.
+- [中文接入说明](https://mymoira.com/zh/mcp) — the same guide in Chinese.
+- [Release note](https://mymoira.com/learn/moira-mcp) — what version 0.1.3 contains and how it fits an AI-agent workflow.
 
 ## Scope and positioning
 
