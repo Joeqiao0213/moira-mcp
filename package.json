@@ -1,6 +1,6 @@
 {
   "name": "moira-mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Offline Hellenistic astrology MCP server: tropical natal charts with Alcabitius houses, transits, sky positions, moon phases and annual profections, plus short original symbolic notes.",
   "license": "MIT",
   "author": "Moira",

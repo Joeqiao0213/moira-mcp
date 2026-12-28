@@ -53,6 +53,16 @@ function formatAngles(asc, mc, cusps, sect) {
         ...cusps.map((c, i) => `| ${i + 1} | ${formatZodiac(c)} |`),
     ];
 }
+function formatBirthData(birth, timezone, utcOffset) {
+    const pad = (n) => String(n).padStart(2, '0');
+    const date = `${birth.birthDate.year}-${pad(birth.birthDate.month)}-${pad(birth.birthDate.day)}`;
+    const time = birth.birthTime
+        ? `${pad(birth.birthTime.hour)}:${pad(birth.birthTime.minute)}`
+        : null;
+    const zone = timezone ?? (utcOffset !== undefined ? `UTC${utcOffset}` : null);
+    const when = time && zone ? `${date} ${time} ${zone}` : `${date} (no time)`;
+    return `${when}, lat ${birth.latitude}, lon ${birth.longitude}`;
+}
 function aspectLines(transits, natalTargets) {
     const hits = [];
     for (const t of transits) {
@@ -65,7 +75,7 @@ function aspectLines(transits, natalTargets) {
     }
     return hits.length > 0 ? hits : ['No major aspects (conjunction, sextile, square, trine, opposition) within 3° orb.'];
 }
-const server = new McpServer({ name: 'moira-mcp', version: '0.1.0' }, { capabilities: { tools: {} } });
+const server = new McpServer({ name: 'moira-mcp', version: '0.1.1' }, { capabilities: { tools: {} } });
 // 1. calculate_natal_chart
 server.registerTool('calculate_natal_chart', {
     title: 'Calculate Natal Chart',
@@ -138,7 +148,7 @@ server.registerTool('calculate_transits', {
             '# Moira Transits',
             '',
             `**Target:** ${target.label}`,
-            `**Birth data:** ${birth.birthDate}${birth.birthTime ? ` ${birth.birthTime}` : ' (no time)'}`,
+            `**Birth data:** ${formatBirthData(birth, timezone, utcOffset)}`,
             '',
             '## Transiting Planets (Geocentric · Tropical)',
             '',

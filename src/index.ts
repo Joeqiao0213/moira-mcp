@@ -80,6 +80,21 @@ function formatAngles(asc: number, mc: number, cusps: number[], sect: string): s
   ];
 }
 
+function formatBirthData(
+  birth: ReturnType<typeof resolveBirth>,
+  timezone?: string,
+  utcOffset?: string,
+): string {
+  const pad = (n: number) => String(n).padStart(2, '0');
+  const date = `${birth.birthDate.year}-${pad(birth.birthDate.month)}-${pad(birth.birthDate.day)}`;
+  const time = birth.birthTime
+    ? `${pad(birth.birthTime.hour)}:${pad(birth.birthTime.minute)}`
+    : null;
+  const zone = timezone ?? (utcOffset !== undefined ? `UTC${utcOffset}` : null);
+  const when = time && zone ? `${date} ${time} ${zone}` : `${date} (no time)`;
+  return `${when}, lat ${birth.latitude}, lon ${birth.longitude}`;
+}
+
 function aspectLines(transits: PlanetPosition[], natalTargets: { label: string; lon: number }[]): string[] {
   const hits: string[] = [];
   for (const t of transits) {
@@ -94,7 +109,7 @@ function aspectLines(transits: PlanetPosition[], natalTargets: { label: string; 
 }
 
 const server = new McpServer(
-  { name: 'moira-mcp', version: '0.1.0' },
+  { name: 'moira-mcp', version: '0.1.1' },
   { capabilities: { tools: {} } },
 );
 
@@ -204,7 +219,7 @@ server.registerTool(
         '# Moira Transits',
         '',
         `**Target:** ${target.label}`,
-        `**Birth data:** ${birth.birthDate}${birth.birthTime ? ` ${birth.birthTime}` : ' (no time)'}`,
+        `**Birth data:** ${formatBirthData(birth, timezone, utcOffset)}`,
         '',
         '## Transiting Planets (Geocentric · Tropical)',
         '',

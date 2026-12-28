@@ -71,8 +71,15 @@ try {
   const transits = await client.callTool({ name: 'calculate_transits', arguments: { ...BIRTH, date: '2026-06-15' } });
   const transitsText = textOf(transits);
   ok('calculate_transits succeeds', transits.isError !== true && /Transiting Planets/.test(transitsText) && /Major Aspects/.test(transitsText));
+  ok('transits Birth data is readable text', /\*\*Birth data:\*\* 1990-06-15 10:30 Asia\/Shanghai, lat 31\.23, lon 121\.47/.test(transitsText), transitsText.split('\n').find((l) => l.includes('Birth data:')));
   ok('transits includes mymoira.com attribution + free tool link', transitsText.includes(BASE_LINK) && transitsText.includes('https://mymoira.com/transits-today?utm_source=moira-mcp&utm_medium=mcp'));
   ok('transits has no judgmental language', !/malefic|benefic|bad luck|good luck|danger/i.test(transitsText));
+
+  // Birth data formatting variants (utcOffset and no birth time)
+  const transitsOffset = await client.callTool({ name: 'calculate_transits', arguments: { birthDate: '1990-06-15', birthTime: '10:30', utcOffset: '+08:00', latitude: 31.23, longitude: 121.47, date: '2026-06-15' } });
+  ok('transits Birth data supports utcOffset', /\*\*Birth data:\*\* 1990-06-15 10:30 UTC\+08:00, lat 31\.23, lon 121\.47/.test(textOf(transitsOffset)));
+  const transitsNoTime = await client.callTool({ name: 'calculate_transits', arguments: { birthDate: '1990-06-15', latitude: 31.23, longitude: 121.47, date: '2026-06-15' } });
+  ok('transits Birth data supports missing birth time', /\*\*Birth data:\*\* 1990-06-15 \(no time\), lat 31\.23, lon 121\.47/.test(textOf(transitsNoTime)));
 
   // 3. get_sky_positions
   const sky = await client.callTool({ name: 'get_sky_positions', arguments: { date: '2026-06-15' } });
@@ -98,6 +105,22 @@ try {
   ok('about_moira succeeds', about.isError !== true && /About Moira MCP/.test(aboutText));
   ok('about lists all 6 tools', TOOLS.every((n) => aboutText.includes(n)));
   ok('about includes privacy, disclaimer, brand statement and attribution', /Privacy/.test(aboutText) && /symbolic reflection/.test(aboutText) && /may not be used to endorse/.test(aboutText) && aboutText.includes(BASE_LINK));
+
+  // Regression: no raw object interpolation or broken numeric values in any successful output
+  const successTexts = [
+    ['calculate_natal_chart', natalText],
+    ['calculate_natal_chart (no time)', natalNoTimeText],
+    ['calculate_transits', transitsText],
+    ['calculate_transits (utcOffset)', textOf(transitsOffset)],
+    ['calculate_transits (no time)', textOf(transitsNoTime)],
+    ['get_sky_positions', skyText],
+    ['get_moon_phase', moonText],
+    ['get_annual_profection', profText],
+    ['about_moira', aboutText],
+  ];
+  for (const [label, text] of successTexts) {
+    ok(`${label} has no [object Object] / undefined / NaN`, !/\[object Object\]|\bundefined\b|\bNaN\b/.test(text), text.split('\n').filter((l) => /\[object Object\]|\bundefined\b|\bNaN\b/.test(l)).join(' | '));
+  }
 
   // Error paths: clear validation errors, server stays alive
   const badDate = await client.callTool({ name: 'calculate_natal_chart', arguments: { ...BIRTH, birthDate: '2026-02-30' } });

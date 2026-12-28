@@ -271,6 +271,13 @@ test('determinism: identical inputs give identical outputs', () => {
   assert.equal(run(), run());
 });
 
+test('no raw object interpolation in source templates', () => {
+  const index = fs.readFileSync(path.join(PROJECT, 'src/index.ts'), 'utf8');
+  // In tool handlers, `birth` is a ResolvedBirth whose birthDate/birthTime are structured objects.
+  assert.doesNotMatch(index, /\$\{birth\.birthDate\}|\$\{birth\.birthTime\}/);
+  assert.match(index, /formatBirthData\(birth, timezone, utcOffset\)/);
+});
+
 test('no network calls in shipped source', () => {
   const files = ['src/astrology.ts', 'src/index.ts'];
   for (const f of files) {
