@@ -1,6 +1,7 @@
 # Moira MCP
 
 [![LobeHub MCP](https://lobehub.com/badge/mcp-full/joeqiao0213-moira-mcp)](https://lobehub.com/mcp/joeqiao0213-moira-mcp)
+
 A free, local, offline [Model Context Protocol](https://modelcontextprotocol.io) server for Hellenistic astrology calculations. Moira MCP computes **tropical, geocentric** planetary positions with **Alcabitius** natal houses, transits, sky positions, moon phases, and annual profections, and returns short, original symbolic notes with links to [Moira](https://mymoira.com/).
 
 - **100% local** — no network requests at runtime, no API key, no telemetry, no data collection.
