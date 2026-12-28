@@ -11,6 +11,7 @@ A free, local, offline [Model Context Protocol](https://modelcontextprotocol.io)
 - **npm:** https://www.npmjs.com/package/moira-mcp
 - **Website:** https://mymoira.com/
 - **MCP guide:** https://mymoira.com/mcp
+- **Official MCP Registry:** `io.github.Joeqiao0213/moira-mcp` — https://registry.modelcontextprotocol.io/v0/servers?search=io.github.Joeqiao0213%2Fmoira-mcp
 - **Agent Skill:** [`skills/moira-mcp/SKILL.md`](skills/moira-mcp/SKILL.md)
 
 ## Scope and positioning
