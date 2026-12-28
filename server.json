@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-07-09/server.schema.json",
+  "name": "io.github.joeqiao0213/moira-mcp",
+  "description": "Offline Hellenistic astrology MCP server: tropical natal charts with Alcabitius houses, transits, sky positions, moon phases and annual profections, plus short original symbolic notes.",
+  "version": "0.1.0",
+  "repository": {
+    "url": "https://github.com/Joeqiao0213/moira-mcp",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "moira-mcp",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "runtimeHint": "npx"
+    }
+  ]
+}

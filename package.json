@@ -1,0 +1,52 @@
+{
+  "name": "moira-mcp",
+  "version": "0.1.0",
+  "description": "Offline Hellenistic astrology MCP server: tropical natal charts with Alcabitius houses, transits, sky positions, moon phases and annual profections, plus short original symbolic notes.",
+  "license": "MIT",
+  "author": "Moira",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Joeqiao0213/moira-mcp.git"
+  },
+  "homepage": "https://mymoira.com/",
+  "bugs": {
+    "url": "https://github.com/Joeqiao0213/moira-mcp/issues"
+  },
+  "type": "module",
+  "bin": {
+    "moira-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "server.json"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "npm run build && node --test tests/astrology.test.mjs && node tests/mcp-e2e.mjs",
+    "start": "node dist/index.js",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "astrology",
+    "natal-chart",
+    "hellenistic-astrology",
+    "horoscope",
+    "model-context-protocol"
+  ],
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "astronomy-engine": "2.1.19",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.8.0"
+  }
+}
