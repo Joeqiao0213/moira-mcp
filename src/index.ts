@@ -109,7 +109,7 @@ function aspectLines(transits: PlanetPosition[], natalTargets: { label: string; 
 }
 
 const server = new McpServer(
-  { name: 'moira-mcp', version: '0.1.1' },
+  { name: 'moira-mcp', version: '0.1.2' },
   { capabilities: { tools: {} } },
 );
 

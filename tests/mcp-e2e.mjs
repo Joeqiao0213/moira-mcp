@@ -16,7 +16,7 @@ const TOOLS = [
   'about_moira',
 ];
 
-const client = new Client({ name: 'moira-mcp-e2e', version: '0.1.0' });
+const client = new Client({ name: 'moira-mcp-e2e', version: '0.1.2' });
 const transport = new StdioClientTransport({
   command: process.execPath,
   args: [path.join(PROJECT_DIR, 'dist', 'index.js')],
