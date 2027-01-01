@@ -1,6 +1,10 @@
 # Moira MCP
 
 [![LobeHub MCP](https://lobehub.com/badge/mcp-full/joeqiao0213-moira-mcp)](https://lobehub.com/mcp/joeqiao0213-moira-mcp)
+[![skills.sh](https://skills.sh/b/joeqiao0213/moira-mcp)](https://skills.sh/joeqiao0213/moira-mcp)
+[![Skillget](https://img.shields.io/badge/skillget.dev-listing-blue)](https://skillget.dev/listings/joeqiao0213-moira-mcp)
+[![SkillsLLM](https://img.shields.io/badge/skillsllm.com-skill-blue)](https://skillsllm.com/skill/moira-mcp)
+[![SkillsDirectory](https://img.shields.io/badge/skillsdirectory.com-skill-blue)](https://www.skillsdirectory.com/skills/joeqiao0213-moira-mcp)
 
 A free, local, offline [Model Context Protocol](https://modelcontextprotocol.io) server for Hellenistic astrology calculations. Moira MCP computes **tropical, geocentric** planetary positions with **Alcabitius** natal houses, transits, sky positions, moon phases, and annual profections, and returns short, original symbolic notes with links to [Moira](https://mymoira.com/).
 
@@ -134,6 +138,16 @@ Add to `~/.codex/config.toml`:
 command = "npx"
 args = ["-y", "moira-mcp"]
 ```
+
+## Agent Skill
+
+This repository also ships an [Agent Skill](skills/moira-mcp/SKILL.md) at `skills/moira-mcp/SKILL.md`. It teaches an AI coding agent when and how to use the Moira tools, without configuring the MCP server first. Install it via [skills.sh](https://skills.sh/):
+
+```bash
+npx skills add Joeqiao0213/moira-mcp --skill moira-mcp
+```
+
+The skill follows the standard `SKILL.md` format and can be installed to compatible agents including Claude Code, Codex, Cursor, Gemini CLI, OpenClaw and CodeBuddy (run `npx skills add --help` for the full list and `--agent` / `--global` options). To call the tools themselves, use the MCP installation above.
 
 ## Development
 
